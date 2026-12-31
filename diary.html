@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9f5e9">
+<title>PayaYa2026绘日记报告</title>
+<meta name="description" content="翻看 PayaYa 在小红书分享的 2026 绘日记。找找最受喜欢的那一篇，看看谁最常出镜，再猜一猜大家的心头好。">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./extras.css"><link rel="stylesheet" href="./lab.css">
+<script src="./year.js" defer></script><script src="./turn.js" defer></script><script src="./book.js" defer></script><script src="./extras.js" defer></script><script src="./lab.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C7 17 2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 17 17 12 21Z"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5c0 5-4 8.5-9.5 8.5q-1.5 0-3-.5L3 21l1-5q-2-2-2-4.5C2 6 6 3 11.5 3S21 6 21 11.5Z"/><path d="M7 11h.2m4 0h.2m4 0h.2" stroke-width="2.5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4m8-4v4M4 10h16m-11 4h2m2 0h2m-6 3h2"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
+<symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1m8 8h.1M12 12h.1M8 16h.1M16 8h.1" stroke-width="3"/></symbol>
+<symbol id="spark" viewBox="0 0 50 50"><path d="M25 2Q24 24 3 25q21 3 22 23 2-21 22-23Q27 23 25 2Z" fill="#ffda6e" stroke="#443634" stroke-width="2.4"/></symbol>
+<symbol id="crown" viewBox="0 0 24 24"><path d="M4 16 2 5l6 5 4-7 4 7 6-5-2 11ZM5 20h14"/></symbol>
+</svg>
+<a class="skip" href="#hits">跳到人气榜</a>
+<header><div class="wrap header">
+<a href="./index.html" aria-label="返回全站年度报告" class="brand"><img alt="" src="./icon.svg">PayaYa<span>← 年度报告</span></a>
+<nav aria-label="报告章节"><a href="#hits">人气榜</a><a href="#play">游乐场</a><a href="#days">绘日历</a><a href="#roles">角色簿</a><a href="#readers">读者来信</a></nav>
+<a class="dice plain" href="https://payayakamo.github.io/namoridane/" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#book"/></svg> 完整图鉴 ↗</a>
+</div></header>
+<main id="diaryView">
+<div class="wrap active" data-page="封面" id="start">
+<div class="hero">
+<div class="intro">
+<div class="kicker"><i></i> PAYAYA’S ILLUSTRATED DIARY <i></i></div>
+<h1><span class="year">PayaYa2026</span><span class="subject">绘日记报告<svg viewBox="0 0 380 20" preserveAspectRatio="none"><path d="M5 14Q92 1 217 7t158 6M68 16q146-10 270 1" stroke="#ffb898" fill="none" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+<p id="intro"></p>
+<div class="actions"><a href="#hits" class="solid">翻开报告 <svg class="ico"><use href="#arrow"/></svg></a><button class="plain" id="challenge"><svg class="ico"><use href="#heart"/></svg> 猜猜谁的赞更多</button></div>
+</div>
+<div class="stack">
+<div class="sheet"></div><div class="sheet second"></div>
+<button id="photo" aria-label="查看封面绘日记"><img id="cover" alt="" fetchpriority="high"><span id="caption"></span></button>
+<svg class="spark s1"><use href="#spark"/></svg><svg class="spark s2"><use href="#spark"/></svg>
+<svg class="curl" viewBox="0 0 100 90"><path d="M6 14C9 46 72 47 63 22 58 8 34 20 47 45q10 18 39 25m-11-15 14 16-18 6" fill="none" stroke="#383440" stroke-width="3" stroke-linecap="round"/></svg>
+<span class="seal">PayaYa<br><b>2026</b><br>年末特辑</span>
+<div class="pager"><button aria-label="上一张封面" data-step="-1">←</button><span id="page" aria-live="polite"></span><button aria-label="下一张封面" data-step="1">→</button></div>
+</div>
+</div>
+<div id="numbers" class="ticket"></div>
+<div class="scope" id="scope"></div>
+</div>
+<section class="wrap" id="hits" data-page="人气榜" hidden>
+<div class="heading"><div><span class="chapter">01 / FAVOURITES</span><h2>大家最喜欢哪一篇<span>？</span></h2></div>
+<div class="switch" id="metrics" aria-label="人气排名方式"></div></div>
+<p class="hint" id="winner" aria-live="polite"></p>
+<div id="ranks" class="cards"></div>
+<button id="more" class="plain more">看第 4–10 名 →</button>
+</section>
+<section class="wrap" id="play" aria-labelledby="playHeading" data-page="游乐场" hidden>
+<div class="heading"><div><span class="chapter">BONUS / PLAYROOM</span><h2 id="playHeading">这一次，换你来选<span>！</span></h2></div></div>
+<div class="coupons" id="coupons"></div>
+</section>
+<section id="days" class="stripe" data-page="绘日历" hidden><div class="wrap">
+<div class="heading"><div><span class="chapter">02 / CALENDAR</span><h2>把一年翻成十二页<span>。</span></h2></div>
+<div class="paneNav" aria-label="日历视角"><button data-pane="byDay">日历</button><button data-pane="season">月度榜</button><button data-pane="change">11.18 前后</button></div></div>
+<div id="byDay"><p class="hint" id="streak"></p><div class="calendar">
+<div><div id="months"></div><div id="week"></div><div id="month"></div><div class="legend">每天分享的绘日记 <i></i>1 篇<i></i>2 篇<i></i>3 篇及以上</div></div>
+<div id="picked" aria-live="polite"></div>
+</div></div>
+<div class="season" id="season" hidden>
+ <div class="heading"><h3>每个月，大家喜欢什么？</h3><div class="switch" id="barMetric" aria-label="月度指标"></div></div>
+ <p id="trendNote" class="hint"></p>
+ <div class="trendSheet">
+  <div><div class="barHead"><b id="barUnit"></b><div class="switch" id="barHow" aria-label="月度计算方式"></div></div><div id="barChart"></div></div>
+  <div id="monthPick" aria-live="polite"></div>
+ </div>
+</div>
+<div id="change" hidden></div>
+</div></section>
+<section class="wrap" id="roles" data-page="角色簿" hidden>
+<div class="heading"><div><span class="chapter">03 / CAST</span><h2>这一年，常常见到你<span>。</span></h2></div>
+<div class="paneNav" aria-label="角色视角"><button data-pane="roster">角色榜</button><button data-pane="pairs">同框榜</button><button data-pane="roleLab">角色研究室</button></div></div>
+<div id="roster">
+<div class="castHead"><div id="roleSort" class="switch" aria-label="角色排名方式"></div>
+<p class="hint" id="castIntro"></p></div>
+<div id="cast"></div>
+<div class="castPager"><button id="castPrev" aria-label="上一组角色">←</button><span id="castRange" aria-live="polite"></span><button id="castNext" aria-label="下一组角色">→</button></div>
+</div>
+<div id="pairs" hidden><h3>一起出场的日子</h3><p class="hint">只比较至少同框 5 篇的组合，按点赞中位数排列。点击组合翻看同框作品。</p><div id="pairList"></div></div>
+<div id="roleLab" hidden></div>
+<a id="library" href="https://payayakamo.github.io/namoridane/" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#book"/></svg>去绘日记图鉴看完整作品 ↗</a>
+</section>
+<section id="readers" class="stripe" data-page="读者来信" hidden><div class="wrap">
+<div class="heading"><div><span class="chapter">04 / LETTERS</span><h2>有些名字，见了又见<span>。</span></h2></div>
+<div class="paneNav" aria-label="读者视角"><button data-pane="letters">给读者</button><button data-pane="visitors">回访</button><button data-pane="otherSeries">其他系列</button></div></div>
+<div id="letters"></div>
+<div id="visitors" hidden></div>
+<div id="otherSeries" hidden>
+<h3>这一年，还读了哪些系列？</h3><p class="hint">篇数和赞数按卡片及详情归类，含连续卷话推定。收藏与留言仅统计已读详情。系列可重叠，摇曳百合包含绘日记。</p>
+<div id="series"></div></div></div></section>
+<section class="wrap finish" id="finish" data-page="封底" hidden>
+<img src="./icon.svg" alt="" width="74" height="74"><h2>明天，也一起看吧<span>！</span></h2>
+<p class="hint">绘日记原作 © なもり · 小红书分享与整理 PayaYa</p>
+<div class="actions"><a class="plain" href="./index.html">← 翻看全年报告</a><a class="solid" href="https://payayakamo.github.io/namoridane/" target="_blank" rel="noopener noreferrer">逛逛原作图鉴 ↗</a></div>
+<details><summary>关于报告和统计方式</summary><div id="method"></div></details>
+<p class="hint"><a href="https://www.xiaohongshu.com/user/profile/612e400300000000020252ba" target="_blank" rel="noopener noreferrer">PayaYa 的小红书 ↗</a></p>
+</section>
+</main>
+<footer class="leafBar"><div class="wrap"><button data-leaf="-1">← 上一页</button><div id="leaves" aria-label="翻页"></div><span id="leafCount" aria-live="polite"></span><button data-leaf="1">下一页 →</button></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><form method="dialog"><button aria-label="关闭" class="close">×</button></form><div id="inside"></div></dialog>
+<noscript>请开启 JavaScript 后查看绘日记报告。所有数据与图片均随页面保存。</noscript>
+</body></html>

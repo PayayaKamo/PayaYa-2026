@@ -1,0 +1,220 @@
+/* Paper tickets, monthly charts and games */
+#photo{touch-action:pan-y pinch-zoom;user-select:none;grid-template-columns:minmax(0,1fr)}
+#cover{min-width:0;min-height:0}
+#caption{min-width:0;width:100%}
+.detailRank{display:block;color:var(--brick);font-size:14px;margin-top:12px}
+#play .heading{margin-bottom:26px}
+#play h2{font-size:clamp(26px,3.15vw,39px)}
+.coupons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.coupon{--back:#ffe5da;--rule:#d5a695;--color:#9e322f;text-align:left;display:flex;align-items:flex-start;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;min-height:207px;background:var(--back);border-radius:16px;border:1px solid var(--rule);box-shadow:0 4px var(--rule);padding:21px 18px 18px 23px;font-size:15px;line-height:1.5}
+.coupon:nth-child(2){--back:#ddf1e9;--rule:#98bfb1;--color:#235e51}
+.coupon:nth-child(3){--back:#fff0bd;--rule:#d6b570;--color:#86450e}
+.coupon:before{content:"";position:absolute;z-index:-2;right:11%;top:0;height:100%;border-left:2px dashed var(--rule)}
+.coupon:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;right:calc(11% - 9px);top:-11px;box-shadow:0 0 0 1px var(--rule),0 208px 0 var(--paper),0 208px 0 1px var(--rule);background:var(--paper)}
+.coupon .ticketTag{display:flex;align-items:center;gap:7px;color:var(--color);font:600 14px Fred;letter-spacing:.11em}
+.ticketTag svg{width:23px;height:23px;fill:var(--paper)}
+.coupon strong{font-size:clamp(18px,1.72vw,23px);-webkit-text-stroke:.02em;margin:14px 0 4px}
+.coupon b{display:flex;align-items:center;gap:10px;margin-top:auto;color:var(--color);border-bottom:1px solid currentColor;padding-bottom:2px;font-size:16px}
+.coupon b svg{width:17px}
+.ticketArt{position:absolute;width:34%;right:1%;bottom:-2%;transform:rotate(10deg);padding:5px 5px 12px;background:white;box-shadow:0 3px 10px #5e3e252b;border-radius:3px;z-index:-1;transition:transform .22s}
+.ticketArt:before{content:"";width:48%;height:14%;position:absolute;top:-5%;left:26%;transform:rotate(-6deg);background:repeating-linear-gradient(-45deg,#ff8d67bd 0 5px,#ffb48ac4 5px 10px)}
+.coupon:nth-child(2) .ticketArt{transform:rotate(-9deg);right:0;bottom:0}
+.coupon:nth-child(2) .ticketArt:before{background:repeating-linear-gradient(-45deg,#79b4a8c7 0 5px,#c6e2dbc7 5px 10px)}
+.ticketArt img{width:100%;aspect-ratio:.83;object-fit:contain}
+.season{margin-top:52px}
+.season h3{align-self:center}
+.trendSheet{margin:25px 0 0;background:var(--paper);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:30px;border:1px solid #c1d6db;border-radius:18px;padding:26px 30px;box-shadow:0 5px #d0dee0}
+.barHead,.trendTop,.returnTitle,.returnNote{display:flex;gap:12px;align-items:center}
+.barHead,.trendTop{justify-content:space-between}
+.barHead b{font-size:18px}#barHow{width:auto;padding:3px}#barHow button{font-size:14px;padding:4px 14px}
+#barChart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:58px;position:relative;isolation:isolate}
+#barChart:before{content:"";position:absolute;inset:0 0 39px;z-index:-1;background:linear-gradient(to bottom,#d0dadd 1px,transparent 1px);background-size:100% 25%;border-bottom:1px solid #b0c5c9}
+#barChart button{display:flex;align-items:center;flex-direction:column;gap:10px;min-width:0}
+.rail{height:154px;display:flex;align-items:flex-end;width:min(58%,33px)}
+.rail b{background:repeating-linear-gradient(-48deg,#add5cf 0 6px,#bee1d8 6px 12px);border:1px solid #7fafa6;border-radius:7px 7px 1px 1px;width:100%;position:relative;transition:background .2s}
+.rail em{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);font:500 13px Fred;color:#595564;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rail .ico{display:block;width:22px;height:22px;fill:var(--gold);margin:0 auto 3px;color:var(--ink);transform:rotate(-7deg)}
+.monthNum{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;font:500 15px Fred}
+#barChart [aria-pressed=true] .monthNum{background:var(--ink);color:white}
+#barChart [aria-pressed=true] .rail b{background:repeating-linear-gradient(-48deg,#fe8270 0 6px,#ff9d85 6px 12px);border-color:#be5449}
+#barChart [aria-pressed=true] em{color:var(--brick);font-weight:600}
+#monthPick{border-left:2px dashed #d9cec0;padding-left:28px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.trendTop b{font-size:24px;white-space:nowrap}.trendTop span{font-size:15px;text-align:right;color:var(--green)}
+.trendNote,.specialNote{display:flex;gap:18px;text-align:left;align-items:center;width:100%;margin:16px 0;line-height:1.45}
+.trendNote img{width:32%;max-width:98px;aspect-ratio:.82;border:1px solid #e0d7cc;border-radius:7px;object-fit:contain;background:white}
+.trendNote strong,.specialNote strong{display:block;font-size:17px;line-height:1.5;margin:6px 0;overflow-wrap:anywhere}
+.trendNote small,.specialNote small{font-size:14px;color:var(--muted)}
+.trendNote small:first-child{color:var(--brick)}
+#monthPick p{font-size:14px;color:var(--muted)}
+.returnTo{color:var(--brick);font-size:15px;text-align:left;margin-top:13px;text-decoration:underline;text-underline-offset:4px}
+#visitors{background:var(--paper);border:1px solid #c1d6db;border-radius:16px;box-shadow:0 4px #d0dee0;margin-bottom:48px;padding:28px 32px}
+.returnTitle{gap:18px}
+.returnTitle .stamp{background:#ffe196;border:1.5px solid var(--ink);width:53px;height:53px;display:grid;place-items:center;flex:none;border-radius:50%;transform:rotate(-10deg)}
+.stamp svg{fill:white;width:29px;height:29px}
+#visitors h3{margin-bottom:2px}
+.returnBars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:21px 0 16px}
+.returnBars b{font:600 35px Fred}.returnBars small{font:15px var(--font);color:var(--muted)}
+.returnBars span{height:11px;display:block;border-radius:10px;background:#ebe8dc;margin:6px 0 7px}
+.returnBars i{display:block;height:100%;border-radius:inherit;background:#6daaa4}
+.returnBars>div:nth-child(2) i{background:#edad58}
+.returnBars>div:nth-child(3) i{background:#e7896f}
+.returnBars>div:nth-child(4) i{background:#cb5258}
+.returnNote{display:block;border-top:1px dashed #cfcbbd;padding-top:16px;font-size:16px}
+.returnNote b{color:var(--brick);margin-right:3px}.returnNote .ico{fill:#ffa091}
+
+/* Modals */
+.room{text-align:center;padding:34px 40px 26px}
+.room .chapter{justify-content:center}.room h2{font-size:clamp(25px,4vw,35px);margin-bottom:12px}
+.room>p{color:#585567;margin-top:9px}.room small{font-size:14px;color:var(--muted);display:block}
+.room .actions,.result .actions{justify-content:center;margin:20px 0 16px}
+.result .actions .solid{margin:0;padding:12px 23px}
+.detail .metrics{margin-top:14px}
+.quizSwitch{margin:15px auto 0;width:max-content;max-width:100%;gap:2px;border:none;justify-content:center;font-size:14px;flex-wrap:nowrap}
+.quizSwitch button{font-size:14px;padding:5px 20px}
+.quiz .quizSwitch+div{margin-top:15px}
+.duel [data-vote]{display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;justify-items:center;padding:12px 12px 18px;border:2px solid var(--rule);border-radius:14px;background:white;transition:transform .2s,border-color .2s}
+.duel [data-vote]:hover{border-color:var(--pop);transform:translateY(-3px)}
+.duel>p{color:var(--muted);margin-top:7px}
+.duel .ico{fill:#ff9186}
+.duel small{display:flex;align-items:center;justify-content:center;gap:10px}
+.duel small i{width:10px;height:10px;background:#e6dfd1;border-radius:50%}
+.duel small .past{background:var(--pop)}
+.duel small .here{background:var(--gold);outline:1px solid var(--ink);outline-offset:2px}
+.winnerPrint{width:min(320px,83%);position:relative;background:white;padding:10px;box-shadow:0 8px 14px #55341625;transform:rotate(-2deg);margin:12px auto 14px;border:1px solid var(--rule)}
+.winnerPrint img{width:100%;height:min(36vh,365px);object-fit:contain}
+.winnerPrint span,.winnerPrint strong{display:block;line-height:1.45;margin-top:6px}
+.winnerPrint strong{font-size:18px;overflow-wrap:anywhere}
+.winnerPrint span{font-size:14px;color:var(--brick)}
+.winnerPrint i{position:absolute;top:-11px;right:-22px;background:var(--gold);border:1.5px solid var(--ink);border-radius:50%;width:55px;height:55px;display:grid;place-items:center;transform:rotate(13deg)}
+.winnerPrint .ico{width:32px;height:32px;fill:white}
+.award .plain{font-size:16px;padding:9px 20px;box-shadow:none;border:1px solid var(--ink)}
+.dateSelect{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 23px}
+.dateSelect select,.dateSelect button{background:#fffefa;border:1px solid #c7bca8;border-radius:10px;height:42px;padding:0 15px;font-size:17px}
+.dateSelect button{background:var(--gold);border-color:var(--ink);border-radius:50%;width:42px;padding:0}
+#dateSlip{background:white;border-radius:14px;border:1px solid #d5ccbf;max-width:585px;margin:0 auto;padding:20px}
+.dayStamp{color:var(--brick);font-size:17px;padding-bottom:14px}
+.specialNote{margin:0;padding:15px 0 8px;border-top:1px dashed var(--rule)}
+.specialNote img{width:32%;max-height:25vh;object-fit:contain;aspect-ratio:.85}
+.specialNote strong{font-size:19px}
+.specialNote .metrics{margin-top:14px}.specialNote .metrics>*:first-child{margin:0;font-size:17px}
+@media(hover:hover){
+ .coupon:hover{transform:translateY(-4px)}.coupon:hover .ticketArt{transform:rotate(2deg) translateY(-8%)}
+ .trendNote:hover,.specialNote:hover{color:var(--brick)}
+ #barChart button:hover .rail b{border-color:var(--ink)}
+ .dateSelect button:hover{background:#ffeaa2}
+}
+@media(max-width:1050px){
+ .coupons{gap:12px}.coupon{padding:18px 10px 16px 17px;font-size:14px}
+ .trendSheet{gap:20px;padding:22px;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+ #monthPick{padding-left:18px}.trendNote{gap:12px}
+ .rail em{font-size:12px}
+}
+@media(max-width:900px){
+ .trendSheet{grid-template-columns:1fr;padding:24px}
+ #monthPick{display:grid;grid-template-columns:1.3fr 1fr;gap:0 25px;padding:17px 0 0;border-top:2px dashed #d9cec0;border-left:0;align-items:center}
+ .trendTop{grid-column:1/-1}
+ .trendNote{grid-row:2/4;margin:8px 0 0}
+ #monthPick p{align-self:end}
+ #seeMonth{align-self:start}
+ .coupon{font-size:13px;padding-left:14px}
+ .coupon strong{font-size:17px}
+ .ticketArt{width:36%;right:0;bottom:-4%}.coupon:nth-child(2) .ticketArt{bottom:-4%}
+ .returnBars{gap:20px}
+ #visitors{padding:23px}
+}
+@media(max-width:720px){
+ #play .heading{margin-bottom:18px}
+ .coupons{grid-template-columns:1fr;gap:16px}
+ .coupon{padding:14px 18px;min-height:150px;font-size:14px}
+ .coupon:after{box-shadow:0 0 0 1px var(--rule),0 151px 0 var(--paper),0 151px 0 1px var(--rule)}
+ .coupon strong{font-size:20px;margin:5px 0 1px}
+ .coupon b{font-size:14px;gap:4px}.coupon .ticketTag{font-size:12px}.ticketTag svg{width:19px;height:19px}
+ .coupon .ticketArt,.coupon:nth-child(2) .ticketArt{width:min(32%,110px);bottom:-6%;right:6%}
+ .season{margin-top:39px}
+ .trendSheet{padding:18px 14px;gap:16px;margin-top:17px}
+ .barHead b{font-size:16px}#barHow button{padding:4px 10px}
+ .rail{width:66%;height:125px}.rail em{font-size:13px}
+ #barChart:before{bottom:33px}.monthNum{height:23px;width:23px;font-size:13px}
+ #monthPick{display:flex;align-items:stretch;padding-top:12px}
+ .trendTop b{font-size:20px}.trendTop span{font-size:14px}
+ #monthPick p{align-self:auto}.trendNote{margin:13px 0}
+ .trendNote img{width:27%}
+ #visitors{padding:19px 15px;margin-bottom:38px}
+ .returnTitle .stamp{display:none}
+ .returnBars{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+ .returnBars b{font-size:29px}.returnBars small,.returnNote{font-size:14px}
+ .room{padding:30px 15px 23px}.room .chapter,.duel .chapter{font-size:11px}
+ .room>p{font-size:15px}.room small{font-size:13px}
+ .quizSwitch button{padding:5px 13px}.quiz button[data-choice]{grid-template-columns:minmax(0,1fr)}
+ .duel [data-vote]{padding:6px 5px 11px}
+ .duel button[data-vote] span{padding:5px 10px}
+ .quiz img{height:24vh;object-fit:contain}
+ .dateSelect{gap:8px}.dateSelect select{padding:0 10px}.dateSelect button{width:36px;height:36px}
+ #dateSlip{padding:14px 10px}.dayStamp{font-size:15px}.specialNote{gap:11px}
+ .specialNote strong{font-size:16px}.specialNote .metrics{gap:6px;margin-top:9px}
+ .specialNote .stat,.specialNote .metrics>*:first-child{font-size:14px}
+ .result .actions .solid{padding:10px 15px}
+}
+@media(max-width:560px){
+ .rail em{display:none}
+ #barChart [aria-pressed=true] em{display:block}
+ #barChart button:first-child em{left:0;transform:none}
+ #barChart button:last-child em{right:0;left:auto;transform:none}
+}
+@media(max-width:370px){
+ .coupon .ticketArt,.coupon:nth-child(2) .ticketArt{right:3%}
+ .monthNum{width:19px}.dateSelect{gap:5px}.dateSelect select{padding:0 6px;font-size:15px}
+ nav{font-size:13px;padding-inline:0;gap:4px}
+ .room h2{font-size:22px}.duel .chapter{letter-spacing:.05em}
+ .returnBars small{font-size:12px}
+ .quizSwitch{justify-content:center}.quizSwitch button{padding:5px 10px}
+}
+@media(prefers-reduced-motion:reduce){.ticketArt,.rail b{transition:none}}
+
+
+.result{padding:38px 30px 21px}
+.result .chapter{justify-content:center}
+.result .solid{margin:0}
+.result .actions{align-items:stretch}
+.result>small{color:var(--muted)}
+.quizSummary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 auto 15px}
+.quizSummary button{display:flex;flex-direction:column;align-items:center;padding:9px 6px;gap:2px;font-size:14px;background:white;border:1px solid var(--rule);border-radius:10px}
+.quizSummary button:hover{border-color:var(--pop)}
+.quizSummary img{width:100%;aspect-ratio:4/5;object-fit:contain;margin-bottom:6px}
+.quizSummary strong{font-size:17px;color:var(--brick)}
+.quizSummary .correct{color:var(--green)}
+.quizSummary small{font-size:13px;color:var(--muted)}
+.quiz button[data-choice] span{font-size:14px;padding-inline:12px}
+.quiz button.win span{background:var(--green)}
+#play .ticketArt{width:min(32%,125px)}
+#play .coupon{padding-right:30%}
+#play .coupon strong{line-height:1.25}
+#play .coupon>span:nth-child(3){font-size:14px}
+@media(max-width:720px){
+ .result{padding:32px 13px 18px}
+ .result>p{font-size:14px;margin:9px auto 16px}
+ .quizSummary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .quizSummary button{font-size:12px;gap:0;padding:5px}
+ .quizSummary strong{font-size:14px}
+ .quizSummary img{height:min(13dvh,113px);margin-bottom:2px}
+ .quizSummary small{font-size:12px}
+ .result .actions>*{font-size:14px;padding:8px 13px}
+ .quiz .chapter,.duel .chapter{padding-inline:23px}
+ .quiz button[data-choice] span{padding-inline:8px;font-size:13px}
+ .quiz .quizSwitch{order:initial}
+ #play .coupon{min-height:clamp(122px,18dvh,162px)}
+ #play .coupon strong{font-size:18px}
+ #play .coupon>span:nth-child(3){font-size:13px}
+ #play .ticketArt{width:min(29%,102px)}
+ #play .coupons{gap:13px}
+ #play .coupon:after{box-shadow:0 0 0 1px var(--rule)}
+ #days #trendNote,#days #monthPick p{font-size:13px}
+ #days .season .heading{margin:0 0 9px}
+ #days .season .heading h3{font-size:19px}
+ #days .season .switch{margin-top:9px}
+ #days .rail{height:90px}
+ #days .trendSheet{gap:9px;padding:11px 12px}
+ #days .trendNote img{max-height:80px}
+ #days .trendNote{margin-block:7px}
+ #days .trendNote strong{font-size:15px}
+}
