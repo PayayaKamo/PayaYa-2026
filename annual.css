@@ -1052,3 +1052,74 @@ body{overscroll-behavior-y:none}
 @media(max-height:615px) and (max-width:720px){
  .leaf.dense[data-scene=cover]{padding-block:8px}
 }
+.ending .actions{gap:12px 19px;margin:19px 0 6px}
+.ending .actions .cta{background:#d94335;font-size:18px;gap:9px;padding:13px 21px;font-weight:610}
+.ending .actions .cta svg{margin:0}
+.ending .actions .textlink{font-size:14px;font-weight:500;margin:0;color:#625154}
+.ending .intro{margin-bottom:14px}
+.ending p{line-height:1.68;margin:10px 0}
+@media(min-width:721px) and (max-width:1150px){
+ .ending .actions{gap:8px 15px}
+ .ending .actions .cta{width:100%}
+ .ending .actions .textlink{padding:2px 0}
+ .ending .intro h1{font-size:34px}
+}
+@media(min-width:721px) and (max-height:770px){
+ .ending .intro h1{font-size:35px}
+ .ending .intro{margin-bottom:8px}
+ .ending .actions{margin:12px 0 0}
+ .ending p{line-height:1.5;font-size:15px}
+ .ending .author-links{margin-top:12px}
+}
+@media(max-width:720px){
+ .ending .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px 33px;margin:14px 0 0}
+ .ending .actions .cta{width:100%;grid-column:1/-1;font-size:16px;padding:11px 9px}
+ .ending .actions button{padding:4px 0;justify-self:start;font-size:13px}
+ .ending .actions button:first-of-type{justify-self:end}
+ .ending p{line-height:1.53;margin:6px 0}
+ .ending .intro{margin:0}
+ .ending .intro h1{font-size:clamp(22px,6.3vw,29px)}
+ .ending .intro br,.ending p br{display:none}
+ .ending .receipt{padding:13px 18px}
+ .ending .receipt .line{font-size:14px;line-height:1.45}
+ .ending .receipt .line b{font-size:17px}
+ .ending .receiptHead,.ending .receiptBottom{padding-block:5px;margin:0}
+ .ending .barcode{height:18px}
+ .dense .ending .intro h1{font-size:21px}
+ .dense .ending .actions{margin-top:10px;gap:6px 25px}
+ .dense .ending .receiptHead,.dense .ending .receiptBottom{display:none}
+ .dense .ending .receipt{padding:13px 14px 8px}
+ .dense .ending .receipt h2{text-align:center;margin:0 0 7px;font-size:17px}
+ .dense .ending .receipt .line{line-height:1.36}
+}
+@media(max-width:720px) and (max-height:735px){
+ .dense .ending .receipt{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;width:100%}
+ .dense .ending .receipt h2{grid-column:span 2;font-size:15px}
+ .dense .ending .receipt .line{font-size:12px;gap:3px}
+ .dense .ending .receipt .line b{font-size:15px}
+ .dense .ending .actions .cta{font-size:15px;padding-block:8px}
+ .dense .ending .actions .textlink{font-size:12px}
+ .dense .ending .intro h1{font-size:20px}
+ .dense .ending .intro .eyebrow{display:none}
+}
+@media(max-height:615px) and (max-width:720px){
+ .dense .ending p{font-size:12px;margin:4px 0}
+ .dense .ending .actions{margin:6px 0 0;gap:4px 24px}
+ .dense .ending .author-links{margin-top:2px}
+ .dense .ending .receipt .line{font-size:11px}
+ .dense .ending .receipt{gap:3px 10px;padding:9px 8px}
+ .dense .ending .receipt .line b{font-size:13px}
+ .dense .ending .receipt h2{margin:0}
+ .dense .ending .profile{padding:4px 5px}
+ .dense .ending .author-sites{padding:4px 0}
+}
+@media print{.ending .receipt{display:block!important}.ending .receipt .line{display:flex!important}}
+@media(min-width:1151px){
+ .ending .actions{display:grid;grid-template-columns:auto auto auto;gap:13px;justify-content:start}
+ .ending .actions .cta{padding-inline:16px;font-size:17px;white-space:nowrap}
+ .ending .actions .textlink{gap:4px;white-space:nowrap;font-size:14px}
+}
+@media(min-width:371px) and (max-width:720px) and (min-height:790px){
+ .ending .author-links .profile small{display:block;margin-top:2px}
+ .dense .ending{gap:21px}
+}

@@ -253,7 +253,7 @@ function namesake(){
 }
 function ending(){
  return `<div class="duo ending"><div>${h('合上这一册，<br><em>下一篇见。</em>')}<p>谢谢每一位来翻漫画、看绘日记、留下一句「可爱」的你。<br>从元旦到 12 月 30 日，364 天，每一天都有人可以一起分享。</p>
- <div class="actions"><button class="cta" data-print>打印回执 ${icon('fold')}</button>${link('cover','从头再看')}</div>${diaryLink('再去看看绘日记报告').replace('class="cta"','class="textlink"')}</div>
+ <div class="actions">${diaryLink(icon('book')+' 再去看看绘日记报告')}<button class="textlink" data-print>打印回执 ${icon('fold')}</button>${link('cover','从头再看')}</div>${window.authorLinks}</div>
  <div class="receipt"><div class="receiptHead">PAYAYA / 2026 <span>年度回执</span></div><h2>一起走过 ${T.days} 天 ♡</h2>
  ${[['全年笔记',P.length],['绘日记',diaries.length],['漫画连载',comics.length],['笔记获赞',T.likes],['笔记收藏',T.saves],['读者留言',T.messages],['留言获赞',V.likes],...(answers.length===rounds?[['小测答对',score()+' / 5']]:[])].map(([t,v])=>`<div class="line">${t}<b>${fmt(v)}</b></div>`).join('')}
  <div class="receiptBottom"><span class="barcode"></span>01.01 — 12.30</div></div></div>`;
